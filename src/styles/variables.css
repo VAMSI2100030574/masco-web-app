@@ -1,0 +1,73 @@
+:root {
+  /* Brand Palette - Masco Deep Navy & Precision Teal */
+  --color-primary: #0f3d5e;
+  --color-primary-hover: #0b2d46;
+  --color-primary-light: #e6f0f7;
+  --color-accent: #0e7490;
+  --color-accent-hover: #0b5c73;
+  --color-accent-soft: #e0f2f7;
+
+  /* Neutrals (WCAG AA compliant contrast ratios) */
+  --color-bg: #f4f7fa;
+  --color-surface: #ffffff;
+  --color-surface-alt: #f8fafc;
+  --color-border: #d8e1ea;
+  --color-border-strong: #94a3b8;
+  --color-text: #0f172a;
+  --color-text-muted: #475569;
+  --color-text-inverse: #ffffff;
+
+  /* Semantic Status Colors */
+  --color-success: #166534;
+  --color-success-bg: #dcfce7;
+  --color-success-border: #86efac;
+  --color-warning: #854d0e;
+  --color-warning-bg: #fef9c3;
+  --color-warning-border: #fde047;
+  --color-danger: #991b1b;
+  --color-danger-bg: #fee2e2;
+  --color-danger-border: #fca5a5;
+  --color-info: #0c4a6e;
+  --color-info-bg: #e0f2fe;
+  --color-info-border: #7dd3fc;
+
+  /* Typography */
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+    Oxygen, Ubuntu, sans-serif;
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 2rem;
+  --text-4xl: 2.625rem;
+
+  /* Spacing Scale */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+
+  /* Radii & Shadows */
+  --radius-sm: 0.375rem;
+  --radius-md: 0.625rem;
+  --radius-lg: 0.875rem;
+  --radius-xl: 1.25rem;
+  --radius-full: 9999px;
+
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+  --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+  --shadow-lg: 0 12px 28px rgba(15, 23, 42, 0.12);
+
+  /* Layout */
+  --container-max: 1200px;
+  --header-height: 68px;
+  --transition: 160ms ease;
+}

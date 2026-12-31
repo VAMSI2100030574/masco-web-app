@@ -1,0 +1,59 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Helper functions
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(ownerId) {
+      return isSignedIn() && request.auth.uid == ownerId;
+    }
+
+    function isValidMascoItem(data) {
+      return data.title is string && data.title.size() >= 3 && data.title.size() <= 120
+        && data.category is string && data.category.size() >= 2 && data.category.size() <= 60
+        && data.status in ['Active', 'Draft', 'Discontinued']
+        && data.summary is string && data.summary.size() >= 10 && data.summary.size() <= 280
+        && data.description is string && data.description.size() >= 10 && data.description.size() <= 4000
+        && data.price is number && data.price >= 0
+        && (!('stockQty' in data) || (data.stockQty is number && data.stockQty >= 0))
+        && (!('sku' in data) || (data.sku is string && data.sku.size() <= 40))
+        && (!('unit' in data) || (data.unit is string && data.unit.size() <= 30))
+        && (!('location' in data) || (data.location is string && data.location.size() <= 80))
+        && (!('imageUrl' in data) || (data.imageUrl is string && data.imageUrl.size() <= 500));
+    }
+
+    // Masco catalog records collection
+    match /mascoItems/{itemId} {
+      // Public read access so guests can browse the catalog and item details
+      allow read: if true;
+
+      // Only authenticated users can create records, and ownerId must match their UID
+      allow create: if isSignedIn()
+        && request.resource.data.ownerId == request.auth.uid
+        && isValidMascoItem(request.resource.data);
+
+      // Only the record owner can update their record, and ownerId cannot be reassigned
+      allow update: if isOwner(resource.data.ownerId)
+        && request.resource.data.ownerId == resource.data.ownerId
+        && isValidMascoItem(request.resource.data);
+
+      // Only the record owner can delete their record
+      allow delete: if isOwner(resource.data.ownerId);
+    }
+
+    // User profile metadata (optional extension)
+    match /users/{userId} {
+      allow read: if isSignedIn() && request.auth.uid == userId;
+      allow create, update: if isSignedIn() && request.auth.uid == userId;
+      allow delete: if false;
+    }
+
+    // Deny all other collections by default
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
